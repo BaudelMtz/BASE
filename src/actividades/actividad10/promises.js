@@ -1,0 +1,33 @@
+const getPokemonByIdLog = (id) => {
+  console.log(`Pokemon con el ID ${id}`);
+};
+
+const getPokemonByIdConsole = (id) => {
+  const url = `https://pokeapi.co/api/v2/pokemon/${id}`;
+  fetch(url)
+    .then((response) => response.json())
+    .then((pokemon) => {
+      console.log(pokemon.name);
+    });
+};
+
+const getPokemonByIdCallback = (id, callback) => {
+  const url = `https://pokeapi.co/api/v2/pokemon/${id}`;
+  fetch(url)
+    .then((response) => response.json())
+    .then((pokemon) => callback(pokemon.name));
+};
+
+const getPokemonById = (id) => {
+  const url = `https://pokeapi.co/api/v2/pokemon/${id}`;
+  return fetch(url)
+    .then((response) => response.json())
+    .then((pokemon) => pokemon.name);
+};
+
+module.exports = {
+  getPokemonById,
+  getPokemonByIdCallback,
+  getPokemonByIdConsole,
+  getPokemonByIdLog,
+};
